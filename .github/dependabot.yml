@@ -1,5 +1,9 @@
 version: 2
 
+# Projet mis a l'arret (2026-12) : open-pull-requests-limit vaut 0 pour chaque
+# ecosysteme, ce qui coupe les PR de mises a jour planifiees. Les alertes et PR
+# de securite restent gerees par les reglages du depot. Remettre 5 pour relancer.
+
 updates:
   # Dépendances applicatives (pnpm-lock.yaml est auto-détecté par l'écosystème "npm")
   - package-ecosystem: 'npm'
@@ -11,7 +15,8 @@ updates:
     # et limite le risque de paquet compromis).
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 5
+    # Projet a l'arret : mises a jour de versions desactivees (0 PR).
+    open-pull-requests-limit: 0
     labels:
       - 'dependencies'
     commit-message:
@@ -49,7 +54,8 @@ updates:
     # et limite le risque de paquet compromis).
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 5
+    # Projet a l'arret : mises a jour de versions desactivees (0 PR).
+    open-pull-requests-limit: 0
     labels:
       - 'ci'
       - 'dependencies'
@@ -68,7 +74,8 @@ updates:
       day: 'monday'
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 5
+    # Projet a l'arret : mises a jour de versions desactivees (0 PR).
+    open-pull-requests-limit: 0
     labels:
       - 'docker'
       - 'dependencies'
